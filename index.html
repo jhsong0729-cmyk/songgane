@@ -191,14 +191,19 @@
     // msg: 상품 소개 문단. 없으면 그 문단은 빠진다
     x10:       { name: "OX 스팟히터 X10", no: "13834844851", img: "x10.jpg",
                  msg: "X10은 대형텐트에서도 사용할 수 있는 뛰어난 난방성능은 물론\n연소가스 없이 쾌적하고 건강한 실내 공기를 유지할 수 있는 제품입니다.\nX10과 함께 따뜻하고 건강한 겨울 보내시기 바랍니다." },
-    f1:        { name: "OX STOVE F1 캠핑용 화목난로", no: "13780183212", img: "logo.jpg" },
-    f1set:     { name: "OX STOVE F1 펠릿연소기 풀세트", no: "13779974553", img: "logo.jpg" },
+    f1:        { name: "OX STOVE F1 캠핑용 화목난로", no: "13780183212", img: "f1.jpg" },
+    f1set:     { name: "OX STOVE F1 펠릿연소기 풀세트", no: "13779974553", img: "f1set.jpg",
+                 url: "https://mkt.shopping.naver.com/link/6abb2a6f44acb011d548abe4" },   // 마케팅링크(12/3 사장님 발급)
     firecatch: { name: "제이비캠핑 파이어캐치", no: "13822086824", img: "firecatch.jpg",
+                 url: "https://mkt.shopping.naver.com/link/6b10ec001f5542729fcb352f",   // 마케팅링크(12/3 사장님 발급), firecatch 묶음에도 같이 적용
                  msg: "파이어캐치는 연통 안에 넣기만 하면 연통 끝으로 날리는 불티를 크게 줄여 주는 제품입니다.\n연통 직경 53mm부터 100mm까지, 국내에서 판매 중인 거의 모든 캠핑용 난로에 쓸 수 있습니다.\n파이어캐치와 함께 불빵 걱정을 덜고 따뜻한 겨울 캠핑 보내시기 바랍니다." },
     booster_mx1: { name: "미니맥스 부스터 (MX1, MX9 컴팩트 공용)", no: "13160085857", img: "booster_mx1.jpg" },
     momo:        { name: "빅토리캠프 모모", no: "13890112752", img: "momo.jpg" },
     momo_around: { name: "빅토리캠프 모모 어라운드", no: "13890113337", img: "momo_around.jpg" },
     damper:      { name: "80파이 단확관 댐퍼연통 500mm / 300mm", no: "13737965815", img: "damper.jpg" },
+    rope_ratchet: { name: "송가네캠핑 로프라쳇 이지스토퍼", no: "5508344755", img: "rope_ratchet.jpg", url: "https://mkt.shopping.naver.com/link/6b10ec2579262a3b6db7f11e" },   // 마케팅링크(12/3)
+    string:       { name: "송가네캠핑 캠핑로프 캠핑스트링 4mm 6mm", no: "5507801656", img: "string.jpg", url: "https://mkt.shopping.naver.com/link/6b10ec588cfd657260ad06fd" },   // 마케팅링크(12/3)
+    winnerwell:   { name: "위너웰 삼중연통", url: "https://smartstore.naver.com/junomall/products/5997523175", img: "winnerwell.jpg" },   // 우리 상품 아님, 사장님이 준 주노몰 주소(12/3), 사진은 영상 4:28 장면
   };
 
   // 영상 하나에 여러 제품을 소개했을 때: ?v=키 로 고른다
@@ -210,6 +215,8 @@
                  items: ["firecatch", "booster_mx1", "momo", "momo_around", "damper"] },
     coody:     { msg: "역시 많은 사람들이 선택하는데는 이유가 있었습니다. 쿠디 허브쉘터 프로 / 10.0 프로 강력추천합니다!!",   // 사장님 문구 그대로(11/29)
                  items: ["x10"] },
+    f1hub:     { msg: "",   // 사장님 12/3: 이번에는 중간 인사 문단 삭제
+                 items: ["f1set", "firecatch", "rope_ratchet", "string", "winnerwell"] },   // 12/3 사장님: F1 단품 삭제, 마케팅링크 받으면 url 로 교체
   };
 
   const q = new URLSearchParams(location.search);
@@ -245,7 +252,8 @@
   if (video) {
     // 여러 제품: 한 상품 카드는 숨기고 목록을 보여 준다
     const list = video.items;
-    document.getElementById("pMsg").textContent = video.msg;
+    const pm = document.getElementById("pMsg");
+    if (video.msg) pm.textContent = video.msg; else pm.hidden = true;   // 인사 문단 없는 영상
     document.querySelector(".product").hidden = true;
     const box = document.getElementById("plist");
     box.hidden = false;
@@ -255,7 +263,7 @@
       row.className = "item";
       const im = document.createElement("img"); im.src = it.img; im.alt = "";
       const nm = document.createElement("p"); nm.className = "name"; nm.textContent = it.name;
-      const a = document.createElement("a"); a.href = STORE + it.no; a.textContent = "보러 가기";
+      const a = document.createElement("a"); a.href = it.url || (STORE + it.no); a.textContent = "보러 가기";
       a.addEventListener("click", () => track("product_click", { item: k }));
       row.append(im, nm, a);
       box.append(row);
